@@ -24,7 +24,7 @@ Mousam and BrewLens are free and open source. Splitly is free and still in progr
 
 ## Contact
 
-Email and social links are in the site footer.
+Email and social links are in the About section of the page.
 
 ## Credits
 

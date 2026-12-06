@@ -177,13 +177,13 @@ Create a component only when it is reused, makes a page easier to read, or repre
 | Section heading                    | `SectionHeading.astro`                                                                            |
 | A full app section                 | `AppSection.astro`                                                                                |
 | App screenshot / icon panel        | `AppVisual.astro`                                                                                 |
-| Featured app blurb                 | `FeaturedApp.astro`                                                                               |
+| Featured app + screenshot          | `FeaturedApp.astro`                                                                               |
 | Screenshot dialog                  | `EvidenceDialog.astro`                                                                            |
 | Theme toggle                       | `ThemeToggle.astro`                                                                               |
 | Social links                       | `SocialLinks.astro`                                                                               |
 | Header / footer                    | `Header.astro` / `Footer.astro`                                                                   |
 | Logo                               | `LogoMark.astro`                                                                                  |
-| Decorative hero art                | `Constellation.astro`, `Cursor.astro`                                                             |
+| Decorative art                     | `GridField.astro`, `Constellation.astro`, `Cursor.astro`, `PressArt.astro`                        |
 | Document head / meta               | `Seo.astro` (rendered by `BaseLayout`)                                                            |
 | Internal path with the deploy base | `url()` from `src/lib/url.ts`                                                                     |
 | Content access                     | `getProfile`, `getBrand`, `getProjects`, `getReach` from `src/lib/content.ts`                     |
