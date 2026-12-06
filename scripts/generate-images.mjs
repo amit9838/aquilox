@@ -1,17 +1,48 @@
 // Renders the static images in public/ with Playwright: the link-preview (Open Graph) image
 // and PNG icons for platforms that don't support SVG favicons.
+// The image's numbers are fetched live, like the page's (src/lib/project-stats.ts), and CI runs
+// this before every build, so the weekly rebuild keeps them current.
 // Run after changing the name, title or tagline: `npm run images`.
 import { chromium } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { compactCount } from '../src/lib/format.ts';
+import { fetchFlathub, fetchGitHub } from '../src/lib/project-stats.ts';
 
-// Keep in sync with src/content/brand.yaml and the stats on the landing page.
+// Each app's repo, Flathub ID and fallback numbers, from the top-level entries of projects.yaml.
+const projects = (await readFile('src/content/projects.yaml', 'utf8'))
+  .split(/^(?=\S)/m)
+  .map((entry) =>
+    Object.fromEntries(
+      entry
+        .matchAll(/^ {2}(repo|flathub|stars|downloads): (.+)$/gm)
+        .map((m) => [m[1], m[2].trim()]),
+    ),
+  );
+const warn = (message) => console.warn(message);
+const live = await Promise.all(
+  projects.map(async (p) => ({
+    stars: (p.repo && (await fetchGitHub(p.repo, warn))?.stars) ?? Number(p.stars ?? 0),
+    downloads:
+      (p.flathub && (await fetchFlathub(p.flathub, warn))?.downloads) ?? Number(p.downloads ?? 0),
+  })),
+);
+const total = (key) => live.reduce((sum, p) => sum + p[key], 0);
+// "541" reads as "500+": round down to the hundred so the claim stays true until the next build.
+const stars = total('stars');
+const starsLabel = stars < 100 ? String(stars) : `${Math.floor(stars / 100) * 100}+`;
+
+// Keep in sync with src/content/brand.yaml and the press quote in projects.yaml.
 const og = {
   name: 'aquilox',
   eyebrow: '#Build something impactful',
   headline: 'Well-crafted software for everyday life.',
   intro: 'Simple, thoughtful apps that stay out of your way.',
-  facts: ['129K+ Flathub downloads', '500+ GitHub stars', 'Featured on OMG! Ubuntu'],
+  facts: [
+    `${compactCount(total('downloads'))} Flathub downloads`,
+    `${starsLabel} GitHub stars`,
+    'Featured on OMG! Ubuntu',
+  ],
   url: 'aquilox.com',
 };
 
