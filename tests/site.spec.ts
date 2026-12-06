@@ -129,6 +129,24 @@ test('external links open in a new tab, internal ones do not', async ({ page }) 
   }
 });
 
+test('phone hero leads with the apps and keeps Mousam below the first screen', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('');
+  const lineup = page.locator('#apps ul').first();
+  if (!isMobile) {
+    await expect(page.getByRole('link', { name: 'Explore the apps' })).toBeHidden();
+    return;
+  }
+  await expect(page.getByRole('link', { name: 'Explore the apps' })).toBeVisible();
+  for (const name of ['Mousam', 'BrewLens', 'Splitly']) {
+    await expect(lineup.getByRole('link', { name: new RegExp(name) })).toBeVisible();
+  }
+  const mousam = await page.locator('#mousam').boundingBox();
+  expect(mousam!.y).toBeGreaterThan(page.viewportSize()!.height);
+});
+
 test('about links to the portfolio, each social and email', async ({ page }) => {
   await page.goto('');
   const about = page.locator('#about');

@@ -9,7 +9,7 @@ mousam:
   screenshot: ../assets/projects/mousam-screenshot.png
   platform: Linux
   price: Free · Open source
-  availableOn: [Flathub, Snap Store, 10 Linux distributions]
+  availableOn: [Flathub, Snap Store, 10+ Linux distributions]
   features: [Air quality (AQI), Hourly and 7-day graphs, Compact mode, 21 languages]
   stack: [Python, GTK4, Libadwaita]
   repo: amit9838/mousam
