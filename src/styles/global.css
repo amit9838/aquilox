@@ -1,4 +1,4 @@
-/* Forked from amit9838/portfolio. Hallmark · checked: 2026-11-21 · genre: editorial (inferred) · palette: neutral graphite
+/* Forked from amit9838/portfolio. Hallmark · checked: 2026-11-21 · genre: editorial (inferred) · palette: cool navy and blue
  * floor: 1 FAIL kept by owner (63, timeline meta row) · fixed: 7b, 19 (date ranges read "to"), 26b, 27, 34, 38iii, 63 elsewhere, 67, 74, F16
  * built: the project · redesign: polish · v2.0.0 */
 /* Hallmark · waive 26b · not a form control, no aria-disabled anywhere · every portfolio button is a link, so none of them can be disabled */
@@ -11,7 +11,7 @@
 /*
  * Design tokens — the ONLY place colours are defined (enforced by `npm run lint:tokens`).
  * Tailwind's default palette is removed so components can only use these.
- * Neutral graphite (dark) and off-white (light), one amber signal; all text values checked (text ≥ 4.5:1 on page).
+ * Cool navy (dark) and off-white (light), one blue signal; all text values checked (text ≥ 4.5:1 on page).
  */
 @theme {
   --color-*: initial;
@@ -27,25 +27,30 @@
   --default-font-family: var(--font-sans);
   --default-mono-font-family: var(--font-sans);
 
-  --color-page: #111113; /* page + footer background */
-  --color-surface: #18181b; /* cards */
-  --color-line: #28282b; /* rules, card borders, timeline */
-  --color-line-strong: #3f3f43; /* outline buttons */
-  --color-strong: #ededea; /* headings, primary text */
-  --color-soft: #e2e2de; /* company line, skill names */
-  --color-body: #c8c8c3; /* body copy, nav, footer */
-  --color-muted: #94948e; /* dates, metadata */
-  --color-faint: #6c6c67; /* decorative separators only */
-  --color-accent: #fca311; /* decoration: wave, dots, underlines, logo, primary button */
-  --color-accent-ink: #fca311; /* accent used AS text */
-  --color-on-accent: #111113; /* text on accent background */
-  --color-halo: #3a2a0c; /* current-job dot halo, 404 sun ring */
+  --color-page: #0b111b; /* page + footer background */
+  --color-surface: #101927; /* cards */
+  --color-line: #1a2638; /* rules, card borders */
+  --color-line-strong: #2a3a50; /* outline buttons */
+  --color-strong: #e6edf6; /* headings, primary text */
+  --color-soft: #d5dfeb; /* secondary headings, tags */
+  --color-body: #b4c0cf; /* body copy, nav, footer */
+  --color-muted: #8b99ad; /* metadata */
+  --color-faint: #5b6a80; /* decorative separators only */
+  --color-accent: #2f6fbf; /* decoration: logo, primary button, focus ring */
+  --color-accent-ink: #8ab8f0; /* accent used AS text */
+  --color-on-accent: #ffffff; /* text on accent background */
+  --color-halo: #16304f; /* 404 sun ring */
   --color-heart: #ef4444;
 
-  /* Third-party brand colours, used only for decoration (icons, underlines). */
-  --color-brand-youtube: #ff0000;
-  --color-brand-omgubuntu: #ff9700;
-  --color-brand-linuxlinks: #1585b5;
+  /*
+   * Per-app colour sets. The default is blue (Mousam, and the page itself); a [data-hue]
+   * section swaps in its own set. All five tokens are checked per set by lint:contrast.
+   */
+  --color-hue: #2f6fbf; /* button and panel fill */
+  --color-hue-ink: #8ab8f0; /* hue used AS text */
+  --color-hue-wash: #0e1624; /* section background */
+  --color-hue-soft: #16304f; /* badge background */
+  --color-on-hue: #ffffff; /* text on a hue fill */
 
   /* Paragraph line height: 1.5 everywhere (overrides Tailwind's per-size defaults). */
   --default-line-height: 1.5;
@@ -77,17 +82,50 @@
 }
 
 :root[data-theme='light'] {
-  --color-page: #f4f4f1;
-  --color-surface: #fbfbf9;
-  --color-line: #e3e3de;
-  --color-line-strong: #cfcfc9;
-  --color-strong: #18181a;
-  --color-soft: #252523;
-  --color-body: #3a3a37;
-  --color-muted: #62625d;
-  --color-faint: #a3a39d;
-  --color-accent-ink: #a35208;
-  --color-halo: #fbe7c2;
+  --color-page: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-line: #dbe3ee;
+  --color-line-strong: #c9d3e0;
+  --color-strong: #101826;
+  --color-soft: #1c2636;
+  --color-body: #3f4a5c;
+  --color-muted: #5b6779;
+  --color-faint: #9aa6b8;
+  --color-accent: #1f5492;
+  --color-accent-ink: #1f5492;
+  --color-halo: #e3ecf8;
+  --color-hue: #1f5492;
+  --color-hue-ink: #1f5492;
+  --color-hue-wash: #e8f0fb;
+  --color-hue-soft: #e3ecf8;
+}
+
+[data-hue='indigo'] {
+  --color-hue: #5b52e8;
+  --color-hue-ink: #a9a5ff;
+  --color-hue-wash: #12142a;
+  --color-hue-soft: #25284d;
+}
+:root[data-theme='light'] [data-hue='indigo'] {
+  --color-hue: #4f46e5;
+  --color-hue-ink: #4f46e5;
+  --color-hue-wash: #eef0fd;
+  --color-hue-soft: #dcdffb;
+}
+
+[data-hue='gold'] {
+  --color-hue: #e0b24a;
+  --color-hue-ink: #e0b24a;
+  --color-hue-wash: #1f1a0e;
+  --color-hue-soft: #3a2f12;
+  --color-on-hue: #111113;
+}
+:root[data-theme='light'] [data-hue='gold'] {
+  --color-hue: #7a5c12;
+  --color-hue-ink: #7a5c12;
+  --color-hue-wash: #f8f2e6;
+  --color-hue-soft: #ece0c4;
+  --color-on-hue: #ffffff;
 }
 
 /*
