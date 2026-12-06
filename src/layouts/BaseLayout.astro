@@ -10,9 +10,11 @@ interface Props {
   description: string;
   /** Keep the page out of search results (e.g. 404). */
   noindex?: boolean;
+  /** Full-width page: sections set their own container and background. */
+  wide?: boolean;
 }
 
-const { title, description, noindex } = Astro.props;
+const { title, description, noindex, wide } = Astro.props;
 const { name: maker, socials } = await getProfile();
 const { name: brand, portfolio } = await getBrand();
 ---
@@ -40,7 +42,12 @@ const { name: brand, portfolio } = await getBrand();
   <body class="overflow-x-clip">
     <div class="flex min-h-screen flex-col">
       <Header brand={brand} socials={socials} />
-      <main class="mx-auto box-border w-full max-w-column flex-1 px-5 pt-8 pb-24 sm:px-6 sm:pt-14">
+      <main
+        class:list={[
+          'flex-1',
+          !wide && 'mx-auto box-border w-full max-w-column px-5 pt-8 pb-24 sm:px-6 sm:pt-14',
+        ]}
+      >
         <slot />
       </main>
       <Footer brand={brand} maker={maker} portfolio={portfolio} />
