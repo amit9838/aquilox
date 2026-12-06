@@ -3,6 +3,8 @@ import Button from '../components/Button.astro';
 import { Image } from 'astro:assets';
 import AppSection from '../components/AppSection.astro';
 import AppVisual from '../components/AppVisual.astro';
+import PressArt from '../components/PressArt.astro';
+import { Icon } from 'astro-icon/components';
 import Container from '../components/Container.astro';
 import Link from '../components/Link.astro';
 import FeaturedApp from '../components/FeaturedApp.astro';
@@ -14,6 +16,17 @@ const profile = await getProfile();
 const { flagship, showcase } = await getProjects();
 const featured = flagship[0];
 const list = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+// Full class names so Tailwind can see them.
+const outletText = {
+  red: 'text-outlet-red',
+  orange: 'text-outlet-orange',
+  teal: 'text-outlet-teal',
+};
+const outletLine = {
+  red: 'decoration-outlet-red hover:decoration-outlet-red',
+  orange: 'decoration-outlet-orange hover:decoration-outlet-orange',
+  teal: 'decoration-outlet-teal hover:decoration-outlet-teal',
+};
 const aboutLinks = [
   { label: 'Portfolio', url: brand.portfolio, icon: 'lucide:briefcase' },
   ...profile.socials.map((s) => ({ label: s.name, url: s.url, icon: s.icon })),
@@ -76,7 +89,8 @@ const org = {
   <Container>
     {featured?.quote && (
       <section id="reviews" class="pt-16 pb-6 sm:pt-20">
-        <div class="rounded-[28px] border border-line bg-hue-wash p-6 sm:p-14">
+        <div class="relative isolate overflow-hidden rounded-[28px] border border-line bg-hue-wash p-6 sm:p-14">
+          <PressArt class="absolute right-0 bottom-0 -z-10 w-[260px] opacity-70 sm:w-[380px]" />
           <h2 class="m-0 flex items-center gap-3 text-[15px] font-semibold tracking-[0.04em] text-accent-ink uppercase">
             {featured.icon && (
               <Image src={featured.icon} alt="" width={36} height={36} class="size-9" />
@@ -93,14 +107,29 @@ const org = {
             </Link>
           </p>
           {featured.featuredBy && (
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <span class="mr-2 text-[13px] text-muted">Featured by</span>
-              {featured.featuredBy.map((f) => (
-                <Button href={f.url} variant="outline">
-                  {f.name}
-                </Button>
+            <p class="m-0 mt-8 text-base text-muted">
+              Featured by{' '}
+              {featured.featuredBy.map((f, i) => (
+                <>
+                  <Icon
+                    name={f.icon}
+                    size={20}
+                    class:list={['mr-1.5 inline align-[-4px]', outletText[f.color]]}
+                    aria-hidden="true"
+                  />
+                  <Link
+                    href={f.url}
+                    class:list={[
+                      'decoration-2 underline-offset-4 whitespace-nowrap',
+                      outletLine[f.color],
+                    ]}
+                  >
+                    {f.name}
+                  </Link>
+                  {i < featured.featuredBy!.length - 1 ? ', ' : ', and more.'}
+                </>
               ))}
-            </div>
+            </p>
           )}
         </div>
       </section>

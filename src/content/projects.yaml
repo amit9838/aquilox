@@ -23,11 +23,18 @@ mousam:
     source: OMG! Ubuntu
     url: https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux
   featuredBy:
-    - { name: DistroTube, url: 'https://www.youtube.com/watch?v=-IQ75MwPS0M' }
+    - name: DistroTube
+      url: 'https://www.youtube.com/watch?v=-IQ75MwPS0M'
+      icon: simple-icons:youtube
+      color: red
     - name: OMG! Ubuntu
       url: https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux
+      icon: lucide:newspaper
+      color: orange
     - name: LinuxLinks
       url: https://www.linuxlinks.com/mousam-weather-python/
+      icon: lucide:newspaper
+      color: teal
   evidence:
     text: Google’s AI Overview names Mousam the “best overall desktop” weather app on Linux.
     button: See screenshot

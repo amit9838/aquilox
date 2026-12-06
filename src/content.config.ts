@@ -90,7 +90,18 @@ const projects = defineCollection({
         .strictObject({ text: z.string().max(160), source: z.string(), url: z.url() })
         .optional(),
       /** Outlets that covered the project. */
-      featuredBy: z.array(z.strictObject({ name: z.string(), url: z.url() })).optional(),
+      featuredBy: z
+        .array(
+          z.strictObject({
+            name: z.string(),
+            url: z.url(),
+            /** Iconify name, e.g. `simple-icons:youtube`. */
+            icon: z.string(),
+            /** Brand colour of the icon and underline. */
+            color: z.enum(['red', 'orange', 'teal']),
+          }),
+        )
+        .optional(),
       /** A claim shown on the card, backed by a screenshot that opens in a dialog. */
       evidence: z
         .strictObject({
