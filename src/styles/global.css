@@ -31,8 +31,8 @@
   --color-surface: #101927; /* cards */
   --color-line: #1a2638; /* rules, card borders */
   --color-line-strong: #2a3a50; /* outline buttons */
-  --color-strong: #e6edf6; /* headings, primary text */
-  --color-soft: #d5dfeb; /* secondary headings, tags */
+  --color-strong: #cbd4e1; /* headings, primary text (dimmed, not pure white) */
+  --color-soft: #bfcad8; /* secondary headings, tags */
   --color-body: #b4c0cf; /* body copy, nav, footer */
   --color-muted: #8b99ad; /* metadata */
   --color-faint: #5b6a80; /* decorative separators only */
@@ -83,6 +83,31 @@
       opacity: 0.35;
     }
   }
+
+  /* Faint stars in the hero constellation: a slow opacity twinkle. */
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  @keyframes twinkle {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* A shooting star crossing the hero every so often: transform and opacity only. */
+  --animate-shoot: shoot 12s ease-out infinite;
+  @keyframes shoot {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    2% {
+      opacity: 1;
+    }
+    9% {
+      opacity: 0;
+      transform: translate(-90px, 60px);
+    }
+  }
 }
 
 :root[data-theme='light'] {
@@ -93,8 +118,8 @@
   --color-surface: #ffffff;
   --color-line: #dbe3ee;
   --color-line-strong: #c9d3e0;
-  --color-strong: #101826;
-  --color-soft: #1c2636;
+  --color-strong: #222c3b;
+  --color-soft: #2d3747;
   --color-body: #3f4a5c;
   --color-muted: #5b6779;
   --color-faint: #9aa6b8;

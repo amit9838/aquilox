@@ -1,6 +1,7 @@
 ---
 import Button from '../components/Button.astro';
 import { Image } from 'astro:assets';
+import GridField from '../components/GridField.astro';
 import AppSection from '../components/AppSection.astro';
 import AppVisual from '../components/AppVisual.astro';
 import PressArt from '../components/PressArt.astro';
@@ -49,8 +50,18 @@ const org = {
 <BaseLayout title={`${brand.name} – ${brand.headline}`} description={brand.intro} wide>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(org)} />
   <Container class="pt-6 sm:pt-12">
-    <section id="apps">
-      <p class="m-0 mb-4 text-[15px] font-medium text-accent-ink">{brand.eyebrow}</p>
+    <section id="apps" class="relative isolate">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-28 -bottom-10 left-1/2 -z-10 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_96px,black_200px)]"
+      >
+        <div class="size-full [mask-image:radial-gradient(ellipse_100%_90%_at_50%_0%,black,transparent)]">
+          <GridField class="size-full" />
+        </div>
+      </div>
+      <p class="m-0 mb-4 text-[13px] font-semibold tracking-[0.06em] text-accent-ink uppercase">
+        {brand.eyebrow}
+      </p>
       <h1 class="m-0 font-serif lg:w-2/3 text-[clamp(40px,6vw+16px,64px)] leading-[1.1] font-semibold tracking-[-1px] text-balance">
         {brand.headline}
       </h1>

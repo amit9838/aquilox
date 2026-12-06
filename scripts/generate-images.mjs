@@ -8,7 +8,7 @@ import path from 'node:path';
 // Keep in sync with src/content/brand.yaml and the stats on the landing page.
 const og = {
   name: 'aquilox',
-  eyebrow: 'Build something useful',
+  eyebrow: '#Build something impactful',
   headline: 'Well-crafted software for everyday life.',
   intro: 'Simple, thoughtful apps that stay out of your way.',
   facts: ['129K+ Flathub downloads', '10+ Linux distros', 'Open source'],
@@ -37,7 +37,7 @@ const ogHtml = `<!doctype html><html><head><style>${fonts}
   body { width: 1200px; height: 630px; background: #0b111b; color: #e6edf6; padding: 64px 80px; display: flex; flex-direction: column; }
   .logo { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
   .logo i { display: inline-block; width: 0.55em; height: 0.85em; margin-left: -10px; background: #2f6fbf; }
-  .eyebrow { margin-top: 56px; font-size: 22px; font-weight: 600; color: #8b99ad; }
+  .eyebrow { margin-top: 56px; font-size: 22px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8b99ad; }
   h1 { margin-top: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 84px; line-height: 1.05; letter-spacing: -1px; }
   p { margin-top: 24px; font-size: 28px; line-height: 1.5; color: #b4c0cf; max-width: 980px; }
   .wave { margin-top: 28px; }
