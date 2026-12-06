@@ -13,7 +13,6 @@ me:
       handle: '@amit9838'
       url: https://github.com/amit9838
       icon: lucide:github
-      inHeader: true
     - name: LinkedIn
       handle: Amit Chaudhary
       url: https://www.linkedin.com/in/amit-chaudhary-2b8b22199

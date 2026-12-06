@@ -15,9 +15,9 @@ const { flagship, showcase } = await getProjects();
 const featured = flagship[0];
 const list = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 const aboutLinks = [
-  { label: 'Portfolio', url: brand.portfolio },
-  ...profile.socials.map((s) => ({ label: s.name, url: s.url })),
-  { label: 'Email', url: `mailto:${profile.email}` },
+  { label: 'Portfolio', url: brand.portfolio, icon: 'lucide:briefcase' },
+  ...profile.socials.map((s) => ({ label: s.name, url: s.url, icon: s.icon })),
+  { label: 'Email', url: `mailto:${profile.email}`, icon: 'lucide:mail', primary: true },
 ];
 
 // Structured data: the studio, and who runs it.
@@ -109,18 +109,21 @@ const org = {
     <section id="about" class="flex flex-wrap gap-x-12 gap-y-6 pt-16 pb-20 sm:pt-20">
       <div class="flex-[1_1_260px]">
         <h2 class="m-0 font-serif text-[40px] font-semibold tracking-[-0.5px]">Hi, I’m Amit.</h2>
-        <p class="m-0 mt-1 text-sm text-muted">
-          {profile.title}
-        </p>
+        <p class="m-0 mt-1 text-sm text-muted">{profile.title}</p>
       </div>
       <div class="min-w-0 flex-[2_1_480px]">
         <p class="m-0 text-lg text-body">{brand.about}</p>
-        <ul class="m-0 mt-6 flex list-none flex-wrap gap-x-5 p-0 text-[15px]">
+        <ul class="m-0 mt-6 flex list-none flex-wrap gap-3 p-0">
           {aboutLinks.map((l) => (
             <li>
-              <Link href={l.url} class="flex min-h-11 items-center">
-                {l.label} →
-              </Link>
+              <Button
+                href={l.url}
+                icon={l.icon}
+                shape="pill"
+                variant={l.primary ? 'primary' : 'outline'}
+              >
+                {l.label}
+              </Button>
             </li>
           ))}
         </ul>

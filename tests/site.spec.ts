@@ -133,7 +133,9 @@ test('about links to the portfolio, each social and email', async ({ page }) => 
   await page.goto('');
   const about = page.locator('#about');
   for (const name of ['Portfolio', 'GitHub', 'LinkedIn', 'X', 'Email'])
-    await expect(about.getByRole('link', { name: new RegExp(`^${name} →`) })).toBeVisible();
+    await expect(
+      about.getByRole('link', { name: new RegExp(`^${name}( \\(opens in a new tab\\))?$`) }),
+    ).toBeVisible();
 });
 
 test('has link-preview tags and structured data', async ({ page }) => {

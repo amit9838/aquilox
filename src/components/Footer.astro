@@ -1,41 +1,15 @@
 ---
-import { Icon } from 'astro-icon/components';
-import Link from './Link.astro';
-
 interface Props {
   brand: string;
-  maker: string;
-  portfolio: string;
-  email: string;
 }
-const { brand, maker, portfolio, email } = Astro.props;
+const { brand } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
-  <div class="mx-auto box-border flex w-full max-w-[1200px] flex-col gap-y-1 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:gap-x-6 sm:px-10">
+  <div class="mx-auto box-border flex w-full max-w-[1200px] px-5 py-6 text-sm text-muted sm:px-10">
     <p class="m-0">
       © {year} {brand}
-    </p>
-    <p class="m-0 flex flex-wrap items-center gap-x-2">
-      <Link href={`mailto:${email}`} variant="plain" class="text-muted">
-        {email}
-      </Link>
-      <span aria-hidden="true">·</span>
-      <span>
-        Built with{' '}
-        <Icon
-          is:inline
-          name="lucide:heart"
-          size={14}
-          class="inline text-heart [&_path]:fill-current"
-          title="love"
-        />{' '}
-        by{' '}
-        <Link href={portfolio} variant="plain" class="text-muted">
-          {maker}
-        </Link>
-      </span>
     </p>
   </div>
 </footer>

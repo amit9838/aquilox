@@ -15,8 +15,8 @@ interface Props {
 }
 
 const { title, description, noindex, wide } = Astro.props;
-const { name: maker, email, socials } = await getProfile();
-const { name: brand, portfolio } = await getBrand();
+const { socials } = await getProfile();
+const { name: brand } = await getBrand();
 ---
 
 <!doctype html>
@@ -50,7 +50,7 @@ const { name: brand, portfolio } = await getBrand();
       >
         <slot />
       </main>
-      <Footer brand={brand} maker={maker} portfolio={portfolio} email={email} />
+      <Footer brand={brand} />
     </div>
   </body>
 </html>
