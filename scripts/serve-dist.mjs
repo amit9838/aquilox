@@ -8,8 +8,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 
 const PORT = Number(process.argv[2] ?? 4399);
-// Mirrors the Astro `base` (temporary while the site is previewed at /aquilox/).
-const BASE = '/aquilox';
+const BASE = '';
 const ROOT = path.resolve('dist');
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -25,8 +24,7 @@ const TYPES = {
 };
 
 async function resolve(urlPath) {
-  const stripped = urlPath.startsWith(BASE) ? urlPath.slice(BASE.length) : urlPath;
-  const rel = decodeURIComponent(stripped) || '/';
+  const rel = decodeURIComponent(urlPath.slice(BASE.length)) || '/';
   const file = path.join(ROOT, rel);
   if (!file.startsWith(ROOT)) return null;
   for (const candidate of [file, path.join(file, 'index.html'), `${file}.html`]) {

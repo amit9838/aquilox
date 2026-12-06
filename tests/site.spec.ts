@@ -140,11 +140,11 @@ test('has link-preview tags and structured data', async ({ page }) => {
   await page.goto('');
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     'content',
-    'https://aquilox.com/aquilox/og.png',
+    'https://aquilox.com/og.png',
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://aquilox.com/aquilox/',
+    'https://aquilox.com/',
   );
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld['@type']).toBe('Organization');
