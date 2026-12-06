@@ -15,9 +15,11 @@ for (const theme of ['dark', 'light'] as const) {
     const res = await page.goto('');
     expect(res?.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Small apps, made with care.');
-    for (const name of ['Apps', 'Behind Aquilox', 'Get in touch'])
-      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Well-crafted software for everyday life.',
+    );
+    for (const name of ['Mousam', 'BrewLens', 'Splitly', 'Mousam in the press', 'Hi, I’m Amit.'])
+      await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
@@ -53,7 +55,7 @@ test('theme toggle switches and remembers the theme', async ({ page, isMobile })
 test('section links jump to their section', async ({ page, isMobile }) => {
   await page.goto('');
   for (const [label, id] of [
-    ['Contact', 'contact'],
+    ['Reviews', 'reviews'],
     ['Apps', 'apps'],
     ['About', 'about'],
   ] as const) {
@@ -127,12 +129,11 @@ test('external links open in a new tab, internal ones do not', async ({ page }) 
   }
 });
 
-test('contact lists each social with its handle', async ({ page }) => {
+test('about links to the portfolio, each social and email', async ({ page }) => {
   await page.goto('');
-  const list = page.locator('#contact ul');
-  await expect(list.getByRole('link', { name: /GitHub @amit9838/ })).toBeVisible();
-  await expect(list.getByRole('link', { name: /LinkedIn Amit Chaudhary/ })).toBeVisible();
-  await expect(list.getByRole('link', { name: /X @AMIT0539/ })).toBeVisible();
+  const about = page.locator('#about');
+  for (const name of ['Portfolio', 'GitHub', 'LinkedIn', 'X', 'Email'])
+    await expect(about.getByRole('link', { name: new RegExp(`^${name} →`) })).toBeVisible();
 });
 
 test('has link-preview tags and structured data', async ({ page }) => {
@@ -153,9 +154,24 @@ test('has link-preview tags and structured data', async ({ page }) => {
 
 test('live numbers show in full', async ({ page }) => {
   await page.goto('');
-  // Refreshed at build time, so match the shape: "128,573 downloads on Flathub".
-  await expect(page.getByText(/^\d{1,3}(,\d{3})+ downloads on Flathub$/)).toBeVisible();
-  const tile = page.getByRole('listitem').filter({ hasText: 'Flathub downloads' });
-  await expect(tile.getByText(/^\d{1,3}(,\d{3})+$/)).toBeVisible();
+  // Refreshed at build time, so match the shape: "128,573 downloads · 499 GitHub stars".
+  await expect(page.getByText(/^\d{1,3}(,\d{3})+ downloads · /)).toBeVisible();
   await expect(page.locator('main')).not.toContainText('{');
+});
+
+test('each app gets its own section, with its own colours', async ({ page }) => {
+  await page.goto('');
+  for (const [name, hue] of [
+    ['BrewLens', 'indigo'],
+    ['Splitly', 'gold'],
+  ]) {
+    const section = page.locator(`section[data-hue="${hue}"]`);
+    await expect(section.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+    await expect(section.getByRole('link', { name: /Website/ })).toBeVisible();
+  }
+  const bg = (hue: string) =>
+    page
+      .locator(`section[data-hue="${hue}"]`)
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await bg('indigo')).not.toBe(await bg('gold'));
 });
