@@ -59,7 +59,7 @@ const org = {
 
 <BaseLayout title={`${brand.name} – ${brand.headline}`} description={brand.intro} wide>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(org)} />
-  <Container class="pt-10 sm:pt-12">
+  <Container class="pt-10 sm:pt-6">
     <section id="apps" class="relative isolate">
       <div
         aria-hidden="true"
@@ -155,7 +155,7 @@ const org = {
         </p>
       </div>
       {featured && (
-        <div id="mousam" class="mt-14 scroll-mt-20 sm:mt-24">
+        <div id="mousam" class="mt-14 scroll-mt-20 sm:mt-12">
           <FeaturedApp project={featured} />
         </div>
       )}
