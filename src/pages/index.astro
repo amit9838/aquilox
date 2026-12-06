@@ -38,6 +38,11 @@ const outletLine = {
   orange: 'decoration-outlet-orange hover:decoration-outlet-orange',
   teal: 'decoration-outlet-teal hover:decoration-outlet-teal',
 };
+// A divider drawn as a row of dots in step with the hero grid's columns (the grid is centred).
+// The script at the bottom nudges the list so the rows fall on the grid's dot rows too.
+// Full class names so Tailwind can see them.
+const dotRule =
+  'absolute inset-x-0 top-0 h-0.5 bg-[radial-gradient(circle,var(--color-faint)_1px,transparent_1.5px)] bg-size-[20px_20px] bg-position-[calc(50%+10px)_-9px] bg-repeat-x';
 const aboutLinks = [
   { label: 'Portfolio', url: brand.portfolio, icon: 'lucide:briefcase' },
   ...profile.socials.map((s) => ({ label: s.name, url: s.url, icon: s.icon })),
@@ -59,10 +64,11 @@ const org = {
 
 <BaseLayout title={`${brand.name} – ${brand.headline}`} description={brand.intro} wide>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(org)} />
-  <Container class="pt-10 sm:pt-12">
+  <Container class="pt-10 sm:pt-6">
     <section id="apps" class="relative isolate">
       <div
         aria-hidden="true"
+        data-grid
         class="pointer-events-none absolute -top-28 -bottom-10 left-1/2 -z-10 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_96px,black_200px)]"
       >
         <div class="size-full [mask-image:radial-gradient(ellipse_100%_90%_at_50%_0%,black,transparent)]">
@@ -89,14 +95,11 @@ const org = {
           <p class="m-0 mt-10 text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">
             The apps
           </p>
-          <ul class="m-0 mt-3 list-none divide-y divide-line border-y border-line p-0">
+          <ul data-snap class="m-0 mt-2 list-none p-0">
             {lineup.map((a) => (
-              <li data-hue={a.hue}>
-                <Link
-                  href={a.href}
-                  variant="bare"
-                  class="group flex min-h-16 items-center gap-4 py-3"
-                >
+              <li data-hue={a.hue} class="relative">
+                <span aria-hidden="true" class={dotRule} />
+                <Link href={a.href} variant="bare" class="group flex h-20 items-center gap-4">
                   {a.icon && (
                     <Image src={a.icon} alt="" width={40} height={40} class="size-10 shrink-0" />
                   )}
@@ -118,6 +121,9 @@ const org = {
                 </Link>
               </li>
             ))}
+            <li aria-hidden="true" class="relative h-0">
+              <span class={dotRule} />
+            </li>
           </ul>
           {featured && (
             <p class="m-0 mt-5 text-sm text-muted">
@@ -155,7 +161,7 @@ const org = {
         </p>
       </div>
       {featured && (
-        <div id="mousam" class="mt-14 scroll-mt-20 sm:mt-24">
+        <div id="mousam" class="mt-14 scroll-mt-20 sm:mt-12">
           <FeaturedApp project={featured} />
         </div>
       )}
@@ -245,3 +251,21 @@ const org = {
     </section>
   </Container>
 </BaseLayout>
+
+<script>
+  // Phones: move the app list so its dotted dividers sit on the hero grid's dot rows
+  // (rows are 20px apart, the first 10px from the top of the backdrop).
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const list = document.querySelector<HTMLElement>('[data-snap]');
+  if (grid && list) {
+    const snap = () => {
+      list.style.marginTop = '';
+      const offset = list.getBoundingClientRect().top + 1 - grid.getBoundingClientRect().top;
+      const shift = (((10 - offset) % 20) + 20) % 20;
+      list.style.marginTop = `calc(0.5rem + ${shift}px)`;
+    };
+    snap();
+    new ResizeObserver(snap).observe(document.body);
+    document.fonts.ready.then(snap);
+  }
+</script>
