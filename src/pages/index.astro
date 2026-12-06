@@ -1,0 +1,165 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Constellation from '../components/Constellation.astro';
+import Link from '../components/Link.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Wave from '../components/Wave.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getBrand, getProfile, getProjects, getReach } from '../lib/content';
+import { fullCount } from '../lib/format';
+
+const brand = await getBrand();
+const profile = await getProfile();
+const { flagship, compact } = await getProjects();
+const reach = await getReach();
+
+const stats = [
+  reach.downloads && { value: fullCount(reach.downloads), label: 'Flathub downloads' },
+  reach.distros && { value: `${reach.distros}+`, label: 'Linux distros ship Mousam' },
+  reach.stars && { value: `★${fullCount(reach.stars)}`, label: 'GitHub stars' },
+  { value: String(reach.apps), label: 'Apps shipped' },
+].filter((s): s is { value: string; label: string } => Boolean(s));
+
+const social = (name: string) => profile.socials.find((s) => s.name === name);
+const circles = [social('GitHub'), social('LinkedIn')].filter((s) => s !== undefined);
+
+// Structured data: the studio, and who runs it.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: brand.name,
+  url: Astro.site?.href,
+  description: brand.intro,
+  email: profile.email,
+  founder: { '@type': 'Person', name: profile.name, url: brand.portfolio },
+  sameAs: profile.socials.map((s) => s.url),
+};
+---
+
+<BaseLayout title={`${brand.name} – ${brand.headline}`} description={brand.intro}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(org)} />
+  <!-- Hero: copy on the left; the constellation sits beside it from sm, below it on phones. -->
+  <section class="grid items-center gap-x-8 gap-y-8 sm:grid-cols-[1fr_minmax(0,260px)]">
+    <div>
+      <p class="m-0 mb-3 text-base font-medium text-muted sm:text-lg">{brand.eyebrow}</p>
+      <h1 class="m-0 font-serif text-[clamp(37px,5vw+18px,54px)] leading-[1.1] font-semibold tracking-[-0.5px]">
+        {brand.headline}
+      </h1>
+      <p class="m-0 mt-4 text-lg text-body sm:text-xl">{brand.intro}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <Button href="#apps" icon="lucide:arrow-down">
+          See the apps
+        </Button>
+        <Button href={`mailto:${profile.email}`} icon="lucide:mail" variant="outline">
+          Get in touch
+        </Button>
+      </div>
+    </div>
+    <figure class="m-0 max-w-[220px] justify-self-center sm:max-w-none sm:justify-self-stretch">
+      <Constellation />
+      <figcaption class="mt-2 text-center text-sm text-muted">{brand.origin}</figcaption>
+    </figure>
+  </section>
+
+  <Wave class="mt-10" />
+
+  <ul class="m-0 mt-10 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
+    {stats.map((s) => (
+      <li>
+        <Card padding="sm" class="h-full">
+          <p class="m-0 font-serif text-[28px] leading-[1.1] font-semibold text-strong">
+            {s.value}
+          </p>
+          <p class="m-0 mt-1.5 text-sm text-muted">{s.label}</p>
+        </Card>
+      </li>
+    ))}
+  </ul>
+
+  <section id="apps" class="mt-20">
+    <SectionHeading
+      title="Apps"
+      lead="Every app is open source. Grab one, read the code, or open an issue."
+    />
+    <div class="mt-8 flex flex-col gap-6">
+      {flagship.map((p) => (
+        <ProjectCard project={p} variant="flagship" />
+      ))}
+    </div>
+    <ul class="m-0 mt-6 list-none border-t border-line p-0">
+      {compact.map((p) => (
+        <ProjectCard project={p} variant="compact" />
+      ))}
+    </ul>
+
+    {brand.upcoming.length > 0 && (
+      <>
+        <h3 class="m-0 mt-12 font-serif text-[22px] font-semibold">In the works</h3>
+        <ul class="m-0 mt-4 grid list-none gap-3 p-0 sm:grid-cols-2">
+          {brand.upcoming.map((u) => (
+            <li>
+              <Card padding="sm" class="h-full border-dashed">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="m-0 text-lg font-semibold text-strong">{u.name}</p>
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-page px-3 py-1 text-sm text-body">
+                    <span
+                      aria-hidden="true"
+                      class="size-1.5 rounded-full bg-accent motion-safe:animate-pulse-soft"
+                    />
+                    {u.status}
+                  </span>
+                </div>
+                <p class="m-0 mt-1.5 text-base font-light text-body">{u.desc}</p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section id="about" class="mt-20">
+    <SectionHeading title="Behind Aquilox" />
+    <Card padding="lg" class="mt-6">
+      <p class="m-0 text-sm font-medium text-muted">
+        {profile.title} · {profile.city}
+      </p>
+      <p class="m-0 mt-1 font-serif text-[26px] font-semibold text-strong">{profile.name}</p>
+      <p class="m-0 mt-3 text-lg font-light text-body">{brand.about}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <Button href={brand.portfolio} icon="lucide:user-round" variant="outline" shape="pill">
+          View portfolio
+        </Button>
+        {circles.map((s) => (
+          <Button
+            href={s.url}
+            icon={s.icon}
+            variant="outline"
+            shape="circle"
+            label={`${s.name} (opens in a new tab)`}
+          />
+        ))}
+      </div>
+    </Card>
+  </section>
+
+  <section id="contact" class="mt-20">
+    <SectionHeading
+      title="Get in touch"
+      lead="Feedback, a bug, or an idea for an app? Email is the quickest way to reach me."
+    />
+    <p class="m-0 mt-6 flex items-center gap-3 text-xl sm:text-2xl">
+      <Icon name="lucide:mail" size={24} class="shrink-0 text-accent" aria-hidden="true" />
+      <Link href={`mailto:${profile.email}`} class="break-all">
+        {profile.email}
+      </Link>
+    </p>
+    <div class="mt-8">
+      <SocialLinks socials={profile.socials} layout="labelled" />
+    </div>
+  </section>
+</BaseLayout>

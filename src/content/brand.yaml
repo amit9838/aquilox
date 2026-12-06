@@ -1,0 +1,13 @@
+# The studio. Page copy for the landing page lives here; pages hold none.
+aquilox:
+  name: Aquilox
+  eyebrow: Independent software studio · Delhi, India
+  headline: Small apps, made with care.
+  intro: Aquilox is where Amit Chaudhary builds and ships his apps. Open source, fast, and made to feel at home on your device.
+  origin: Named after Aquila, the eagle constellation.
+  about: I’m a software engineer with 3+ years of building backend systems, microservices and AI-based automation. Aquilox is where my own products live, starting with Mousam, a weather app used by Linux users around the world.
+  portfolio: https://amit9838.github.io/portfolio/
+  upcoming:
+    - name: Splitly
+      desc: Split shared expenses with friends and flatmates, made for India.
+      status: In progress

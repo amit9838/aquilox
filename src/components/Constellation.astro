@@ -1,0 +1,85 @@
+---
+/**
+ * Aquila, the eagle constellation the studio is named after. Decorative.
+ * A simplified stick figure: Tarazed, Altair and Alshain form the body; the rest are the wings.
+ * Altair (accent) pulses gently unless reduced motion is on.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const stars = {
+  epsilon: [92, 30, 2.5],
+  zeta: [112, 44, 3.5],
+  gamma: [150, 84, 4],
+  alpha: [172, 110, 6],
+  beta: [190, 136, 3.5],
+  delta: [118, 142, 3],
+  lambda: [62, 204, 3],
+  eta: [206, 188, 3],
+  theta: [252, 214, 3],
+} as const;
+type Star = keyof typeof stars;
+const lines: [Star, Star][] = [
+  ['epsilon', 'zeta'],
+  ['zeta', 'gamma'],
+  ['gamma', 'alpha'],
+  ['alpha', 'beta'],
+  ['beta', 'eta'],
+  ['eta', 'theta'],
+  ['alpha', 'delta'],
+  ['delta', 'lambda'],
+];
+// Faint background stars, fixed so every build looks the same.
+const dust = [
+  [24, 70],
+  [44, 150],
+  [70, 100],
+  [140, 20],
+  [196, 40],
+  [236, 70],
+  [284, 52],
+  [300, 130],
+  [262, 150],
+  [226, 248],
+  [150, 236],
+  [96, 252],
+  [20, 236],
+  [140, 178],
+  [286, 240],
+  [40, 20],
+];
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 320 270"
+  fill="none"
+  class:list={['block h-auto w-full', className]}
+>
+  <g class="fill-faint">
+    {dust.map(([x, y], i) => (
+      <circle cx={x} cy={y} r={i % 3 === 0 ? 1.4 : 1} />
+    ))}
+  </g>
+  <g class="stroke-line-strong" stroke-width="1.5" stroke-linecap="round">
+    {lines.map(([a, b]) => (
+      <line x1={stars[a][0]} y1={stars[a][1]} x2={stars[b][0]} y2={stars[b][1]} />
+    ))}
+  </g>
+  <circle
+    cx={stars.alpha[0]}
+    cy={stars.alpha[1]}
+    r="16"
+    class="fill-halo motion-safe:animate-pulse-soft"
+  ></circle>
+  <g class="fill-strong">
+    {Object.entries(stars)
+      .filter(([name]) => name !== 'alpha')
+      .map(([, [x, y, r]]) => (
+        <circle cx={x} cy={y} r={r} />
+      ))}
+  </g>
+  <circle cx={stars.alpha[0]} cy={stars.alpha[1]} r={stars.alpha[2]} class="fill-accent"></circle>
+</svg>
