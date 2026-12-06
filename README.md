@@ -22,7 +22,7 @@ All text lives in `src/content/` as YAML; pages never contain copy.
 | File            | What it holds                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------ |
 | `brand.yaml`    | Studio name, headline, intro, the “Behind Aquilox” note, portfolio link, apps in the works |
-| `profile.yaml`  | Your name, title, city, email and social links                                             |
+| `profile.yaml`  | Your name, title, email and social links                                                   |
 | `projects.yaml` | App cards. `stars`, `forks` and `downloads` refresh from GitHub and Flathub at build time  |
 
 Never add a phone number: the schema rejects unknown fields and `npm run test:private` fails the build if one appears.

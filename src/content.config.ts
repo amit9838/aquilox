@@ -15,7 +15,6 @@ const profile = defineCollection({
     logoText: z.string().min(1),
     title: z.string(),
     tagline: z.string(),
-    city: z.string(),
     openToRemote: z.boolean(),
     openToRelocate: z.boolean(),
     timezone: z.string(),

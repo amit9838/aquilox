@@ -8,7 +8,7 @@ import path from 'node:path';
 // Keep in sync with src/content/brand.yaml and the stats on the landing page.
 const og = {
   name: 'aquilox',
-  eyebrow: 'An independent software studio based in Delhi, India',
+  eyebrow: 'Build something useful',
   headline: 'Well-crafted software for everyday life.',
   intro: 'Simple, thoughtful apps that stay out of your way.',
   facts: ['129K+ Flathub downloads', '10+ Linux distros', 'Open source'],
