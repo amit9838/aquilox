@@ -33,12 +33,14 @@ jobs:
       - run: npm ci
       - name: Lint (design tokens, contrast)
         run: npm run lint
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Render the link-preview image with live numbers
+        run: npm run images
       - name: Type-check and build
         run: npm run build
       - name: No phone numbers or PDFs in the build
         run: npm run test:private
-      - name: Install headless Chromium
-        run: npx playwright install --with-deps --only-shell chromium
       - name: End-to-end tests
         run: npm run test:e2e
       - name: Check links
@@ -52,20 +54,16 @@ jobs:
           name: playwright-report
           path: test-results/
           retention-days: 7
-
-  build:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: verify
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build with Astro and upload the Pages artifact
-        uses: withastro/action@v6
+      # Deploy the build that was just tested, rather than building again.
+      - name: Upload the site for GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          node-version: 24
+          path: dist/
 
   deploy:
-    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       pages: write

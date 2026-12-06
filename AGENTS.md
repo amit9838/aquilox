@@ -35,7 +35,7 @@ Deployed to GitHub Pages at `https://aquilox.com/` (custom domain via `public/CN
 - **TypeScript** in strict mode (`astro/tsconfigs/strict`)
 - **Prettier** (+ `prettier-plugin-astro`, `prettier-plugin-tailwindcss`)
 - **Playwright** for end-to-end tests, **linkinator** for link checks
-- **GitHub Pages** for deploys (`.github/workflows/deploy.yml`, `withastro/action`)
+- **GitHub Pages** for deploys (`.github/workflows/deploy.yml`: the tested `dist/` is uploaded with `actions/upload-pages-artifact`)
 
 Do not introduce other libraries unless there is a strong reason (see "Decision Making").
 
@@ -331,7 +331,7 @@ This is a static site. There is no app state to manage.
 - The site is served from the root of `https://aquilox.com` (custom domain via `public/CNAME`), so there is **no base path**. Keep `site: 'https://aquilox.com'` in `astro.config.mjs` and the CNAME in sync.
 - `Seo.astro` owns the title, description, canonical URL, Open Graph / Twitter tags and JSON-LD. `BaseLayout` requires `title` and `description` on every page; pass `noindex` for the 404.
 - `@astrojs/sitemap` generates the sitemap from `site`; `public/robots.txt` points at it.
-- `public/og.png` is referenced as `https://aquilox.com/og.png`; the tests assert it. Regenerate it with `npm run images` after copy changes.
+- `public/og.png` is referenced as `https://aquilox.com/og.png`; the tests assert it. Regenerate it with `npm run images` after copy changes. Its download and star numbers are fetched live (through `src/lib/project-stats.ts`), and CI regenerates it before every build, so the weekly rebuild keeps them current. Its copy is in `scripts/generate-images.mjs`.
 - Internal links go through `Link.astro` / `url()`, never hardcoded absolute URLs. External `http(s)` links open in a new tab with `rel="noopener noreferrer"` (handled by `Link.astro`).
 
 ---
@@ -359,7 +359,7 @@ npm run verify
 
 - Don't silence a check without a comment saying why.
 - Format with `npm run format` (Prettier, including Astro and Tailwind class sorting).
-- CI (`.github/workflows/deploy.yml`) runs lint, build, the privacy check, e2e and link checks on every PR; link checks are non-blocking because external sites can be briefly down. Pushes to `main` deploy to GitHub Pages.
+- CI (`.github/workflows/deploy.yml`) runs lint, build, the privacy check, e2e and link checks on every PR; link checks are non-blocking because external sites can be briefly down. Pushes to `main` deploy the build that was tested to GitHub Pages.
 
 ---
 
