@@ -45,7 +45,7 @@ mousam:
     - { label: GitHub, url: 'https://github.com/amit9838/mousam' }
     - { label: Flathub, url: 'https://flathub.org/apps/io.github.amit9838.mousam' }
     - { label: Snap Store, url: 'https://snapcraft.io/mousam' }
-    - { label: Website, url: 'https://amit9838.github.io/mousam/' }
+    - { label: Website, url: 'https://mousam.aquilox.com/' }
 brewlens:
   name: BrewLens
   icon: ../assets/projects/brewlens-icon.png
@@ -68,7 +68,7 @@ brewlens:
   stars: 41
   links:
     - { label: GitHub, url: 'https://github.com/amit9838/brewlens' }
-    - { label: Website, url: 'https://amit9838.github.io/brewlens/' }
+    - { label: Website, url: 'https://brewlens.aquilox.com/' }
 splitly:
   name: Splitly
   icon: ../assets/projects/splitly.svg
@@ -88,7 +88,7 @@ splitly:
       'Light and dark themes, 8 currencies',
     ]
   links:
-    - { label: Website, url: 'https://splitly-website.vercel.app/' }
+    - { label: Website, url: 'https://splitly.aquilox.com/' }
 focal:
   name: Focal
   tier: compact
@@ -109,4 +109,4 @@ ascent:
   stars: 1
   links:
     - { label: GitHub, url: 'https://github.com/amit9838/ascent' }
-    - { label: Website, url: 'https://amit9838.github.io/ascent/' }
+    - { label: Website, url: 'https://ascent.aquilox.com/' }
