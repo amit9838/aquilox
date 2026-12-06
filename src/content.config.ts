@@ -62,6 +62,8 @@ const projects = defineCollection({
       platform: z.string().optional(),
       /** Cost and licence, e.g. "Free · Open source". */
       price: z.string().optional(),
+      /** Not released yet: the showcase section shows a "Coming soon" tag. */
+      comingSoon: z.boolean().default(false),
       /** Short feature bullets for flagship and showcase sections. */
       features: z.array(z.string()).optional(),
       /** Colour set for a showcase section (tokens in global.css). */

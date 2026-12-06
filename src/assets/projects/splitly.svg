@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="26 26 148 148" role="img" aria-label="Splitly">
+<g transform="translate(100 100) scale(1.15) translate(-100 -100)">
+<path d="M138.2 61.8 A54 54 0 0 0 61.8 138.2 Z" transform="translate(-4 -4)" fill="#243247"/>
+<path d="M128.3 71.7 A40 40 0 0 0 71.7 128.3" transform="translate(-4 -4)" fill="none" stroke="#FFF1D6" stroke-opacity="0.4" stroke-width="3"/>
+<path d="M138.2 61.8 A54 54 0 0 1 61.8 138.2 Z" transform="translate(4 4)" fill="#E8B64C"/>
+<path d="M128.3 71.7 A40 40 0 0 1 71.7 128.3" transform="translate(4 4)" fill="none" stroke="#243247" stroke-opacity="0.5" stroke-width="3"/>
+</g>
+</svg>

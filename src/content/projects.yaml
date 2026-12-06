@@ -41,6 +41,7 @@ mousam:
     - { label: Website, url: 'https://amit9838.github.io/mousam/' }
 brewlens:
   name: BrewLens
+  icon: ../assets/projects/brewlens-icon.png
   tier: showcase
   order: 2
   hue: green
@@ -63,12 +64,14 @@ brewlens:
     - { label: Website, url: 'https://amit9838.github.io/brewlens/' }
 splitly:
   name: Splitly
+  icon: ../assets/projects/splitly.svg
   tier: showcase
   order: 3
   hue: gold
   screenshot: ../assets/projects/splitly.png
   platform: Android
   price: Free
+  comingSoon: true
   desc: Splits made easy. Share costs any way you like, then settle up in the fewest payments.
   features:
     [
@@ -90,6 +93,7 @@ focal:
     - { label: GitHub, url: 'https://github.com/amit9838/focal' }
 ascent:
   name: Ascent
+  icon: ../assets/projects/ascent.svg
   tier: compact
   order: 4
   desc: A DSA practice tracker with 250 problems, daily goals, streaks and a friends leaderboard. Works offline, with optional sign-in to sync across devices.
