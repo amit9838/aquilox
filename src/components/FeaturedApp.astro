@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import { fullCount } from '../lib/format';
+import Button from './Button.astro';
+import Card from './Card.astro';
+import EvidenceDialog from './EvidenceDialog.astro';
+
+type Project = CollectionEntry<'projects'>['data'];
+
+/** The featured app in the hero: what it is, what it does, where it stands, and how to get it. */
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+const stats = [
+  p.downloads && `${fullCount(p.downloads)} downloads`,
+  p.stars && `${fullCount(p.stars)} GitHub stars`,
+].filter(Boolean);
+// Flathub is the main download; the Website link sits beside it.
+const download = p.links.find((l) => l.label === 'Flathub') ?? p.links[0];
+const website = p.links.find((l) => l.label === 'Website');
+---
+
+<Card padding="lg" class="rounded-[22px]">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <p class="m-0 text-[13px] font-semibold tracking-[0.06em] text-accent-ink uppercase">
+      Featured app
+    </p>
+    {p.price && (
+      <span class="rounded-full bg-hue-soft px-3 py-0.5 text-xs text-hue-ink">{p.price}</span>
+    )}
+  </div>
+  <div class="mt-3 flex items-center gap-4">
+    {p.icon && <Image src={p.icon} alt="" width={56} height={56} class="size-12 shrink-0" />}
+    <h2 class="m-0 font-serif text-4xl font-semibold tracking-[-0.5px] text-strong">{p.name}</h2>
+  </div>
+  <p class="m-0 mt-3 text-base text-body">{p.desc}</p>
+  {p.features && (
+    <ul class="m-0 mt-4 grid list-none gap-x-4 gap-y-2 p-0 text-sm text-body sm:grid-cols-2">
+      {p.features.map((f) => (
+        <li class="flex gap-2">
+          <Icon
+            name="lucide:check"
+            size={18}
+            class="mt-px shrink-0 text-accent-ink"
+            aria-hidden="true"
+          />
+          {f}
+        </li>
+      ))}
+    </ul>
+  )}
+  {stats.length > 0 && <p class="m-0 mt-4 text-sm text-body">{stats.join(' · ')}</p>}
+  {p.evidence && (
+    <EvidenceDialog id={p.name.toLowerCase().replace(/\W+/g, '-')} {...p.evidence} class="mt-4" />
+  )}
+  <div class="mt-5 flex flex-wrap gap-3">
+    {download && (
+      <Button href={download.url} shape="pill">
+        Download {p.name}
+      </Button>
+    )}
+    {website && (
+      <Button href={website.url} variant="outline" shape="pill">
+        Website
+      </Button>
+    )}
+  </div>
+</Card>

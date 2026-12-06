@@ -1,0 +1,106 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import { fullCount } from '../lib/format';
+import AppVisual from './AppVisual.astro';
+import Button from './Button.astro';
+import Container from './Container.astro';
+
+type Project = CollectionEntry<'projects'>['data'];
+
+interface Props {
+  project: Project;
+  /** Put the visual on the left. */
+  flip?: boolean;
+}
+
+const { project: p, flip = false } = Astro.props;
+const id = p.name.toLowerCase().replace(/\W+/g, '-');
+// The Website link is the main action; any others are secondary.
+const main = p.links.find((l) => l.label === 'Website') ?? p.links[0];
+const others = p.links.filter((l) => l !== main);
+const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucide:globe' };
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-hue={p.hue}
+  class="bg-hue-wash py-16 sm:py-24 lg:flex lg:min-h-[860px] lg:items-center"
+>
+  <Container class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class:list={['min-w-0', flip && 'lg:order-2']}>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {p.platform && (
+          <span class="text-[13px] font-semibold tracking-[0.06em] text-hue-ink uppercase">
+            {p.platform}
+          </span>
+        )}
+        {p.price && (
+          <span class="rounded-full bg-hue-soft px-3 py-0.5 text-xs text-hue-ink">{p.price}</span>
+        )}
+      </div>
+      <h2
+        id={`${id}-title`}
+        class="m-0 mt-4 font-serif text-[44px] leading-[1.1] font-semibold tracking-[-1px] text-strong sm:text-[64px]"
+      >
+        {p.name}
+      </h2>
+      <p class="m-0 mt-5 max-w-[460px] text-lg text-body sm:text-xl">{p.desc}</p>
+      {p.features && (
+        <ul class="m-0 mt-7 grid list-none gap-x-6 gap-y-3 p-0 sm:grid-cols-2">
+          {p.features.map((f) => (
+            <li class="flex gap-2.5 text-base text-body">
+              <Icon
+                name="lucide:check"
+                size={18}
+                class="mt-[3px] shrink-0 text-hue-ink"
+                aria-hidden="true"
+              />
+              {f}
+            </li>
+          ))}
+        </ul>
+      )}
+      {p.availableOn && (
+        <p class="m-0 mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
+          Available on
+          {p.availableOn.map((a) => (
+            <span class="rounded-full border border-line-strong px-3 py-1 text-body">{a}</span>
+          ))}
+        </p>
+      )}
+      {p.stars ? (
+        <p class="m-0 mt-6 flex items-center gap-1.5 text-base text-body">
+          <Icon
+            is:inline
+            name="lucide:star"
+            size={16}
+            class="text-hue-ink [&_path]:fill-current"
+            aria-hidden="true"
+          />
+          <strong class="font-semibold text-strong">{fullCount(p.stars)}</strong> GitHub stars
+        </p>
+      ) : null}
+      <div class="mt-8 flex flex-wrap gap-3">
+        {main && (
+          <Button href={main.url} variant="hue" shape="pill" icon={icons[main.label]}>
+            {main.label}
+          </Button>
+        )}
+        {others.map((l) => (
+          <Button href={l.url} variant="outline" shape="pill" icon={icons[l.label]}>
+            {l.label}
+          </Button>
+        ))}
+      </div>
+    </div>
+    <AppVisual
+      name={p.name}
+      icon={p.icon}
+      screenshot={p.screenshot}
+      ratio="aspect-[16/11]"
+      class="w-full"
+    />
+  </Container>
+</section>

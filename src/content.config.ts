@@ -41,8 +41,6 @@ const brand = defineCollection({
     eyebrow: z.string(),
     headline: z.string(),
     intro: z.string(),
-    /** One line on where the name comes from. */
-    origin: z.string(),
     /** First-person note in the "Behind Aquilox" section. */
     about: z.string(),
     portfolio: z.url(),
@@ -58,10 +56,22 @@ const projects = defineCollection({
       name: z.string(),
       /** App icon shown beside the name on flagship cards. */
       icon: image().optional(),
-      tier: z.enum(['flagship', 'compact']),
+      tier: z.enum(['flagship', 'showcase', 'compact']),
       order: z.number(),
       desc: z.string(),
-      stack: z.array(z.string()).min(1),
+      /** Where it runs, e.g. "Web" or "Android". Shown on showcase sections. */
+      platform: z.string().optional(),
+      /** Cost and licence, e.g. "Free · Open source". */
+      price: z.string().optional(),
+      /** Short feature bullets for flagship and showcase sections. */
+      features: z.array(z.string()).optional(),
+      /** Colour set for a showcase section (tokens in global.css). */
+      hue: z.enum(['blue', 'indigo', 'gold']).optional(),
+      /** Where to get it, e.g. ["Flathub", "Snap Store"]. */
+      availableOn: z.array(z.string()).optional(),
+      /** Screenshot for the app's panel; without one the panel shows the icon or name. */
+      screenshot: image().optional(),
+      stack: z.array(z.string()).default([]),
       links: z.array(link).min(1),
       repo: z
         .string()
@@ -79,16 +89,7 @@ const projects = defineCollection({
         .strictObject({ text: z.string().max(160), source: z.string(), url: z.url() })
         .optional(),
       /** Outlets that covered the project. */
-      featuredBy: z
-        .array(
-          z.strictObject({
-            name: z.string(),
-            url: z.url(),
-            /** Brand colour for the underline and icon. */
-            brand: z.enum(['youtube', 'omgubuntu', 'linuxlinks']).optional(),
-          }),
-        )
-        .optional(),
+      featuredBy: z.array(z.strictObject({ name: z.string(), url: z.url() })).optional(),
       /** A claim shown on the card, backed by a screenshot that opens in a dialog. */
       evidence: z
         .strictObject({

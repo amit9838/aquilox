@@ -5,6 +5,12 @@ mousam:
   tier: flagship
   order: 1
   desc: A native Linux weather app with AQI, hourly and 7-day graphs, a compact mode and 21 languages.
+  hue: blue
+  screenshot: ../assets/projects/mousam-screenshot.png
+  platform: Linux
+  price: Free · Open source
+  availableOn: [Flathub, Snap Store, 10 Linux distributions]
+  features: [Air quality (AQI), Hourly and 7-day graphs, Compact mode, 21 languages]
   stack: [Python, GTK4, Libadwaita]
   repo: amit9838/mousam
   stars: 499
@@ -17,13 +23,11 @@ mousam:
     source: OMG! Ubuntu
     url: https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux
   featuredBy:
-    - { name: DistroTube, url: 'https://www.youtube.com/watch?v=-IQ75MwPS0M', brand: youtube }
+    - { name: DistroTube, url: 'https://www.youtube.com/watch?v=-IQ75MwPS0M' }
     - name: OMG! Ubuntu
       url: https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux
-      brand: omgubuntu
     - name: LinuxLinks
       url: https://www.linuxlinks.com/mousam-weather-python/
-      brand: linuxlinks
   evidence:
     text: Google’s AI Overview names Mousam the “best overall desktop” weather app on Linux.
     button: See screenshot
@@ -37,19 +41,50 @@ mousam:
     - { label: Website, url: 'https://amit9838.github.io/mousam/' }
 brewlens:
   name: BrewLens
-  tier: compact
+  tier: showcase
   order: 2
-  desc: A visual app store for Homebrew with search, trending apps, checksums, and Brewfile import and export.
+  hue: indigo
+  screenshot: ../assets/projects/brewlens.png
+  platform: Web
+  availableOn: [Any web browser]
+  price: Free · Open source
+  desc: A friendly app store for Homebrew. Browse every app and see how to install it, without opening the Terminal. Nothing to install and no account needed. It runs in your browser, so everything stays private.
+  features:
+    [
+      Browse every Homebrew app,
+      See versions and what’s trending,
+      Check downloads are genuine,
+      Import and export your app list,
+    ]
   stack: [TypeScript]
   repo: amit9838/brewlens
   stars: 41
   links:
     - { label: GitHub, url: 'https://github.com/amit9838/brewlens' }
     - { label: Website, url: 'https://amit9838.github.io/brewlens/' }
+splitly:
+  name: Splitly
+  tier: showcase
+  order: 3
+  hue: gold
+  screenshot: ../assets/projects/splitly.png
+  platform: Android
+  availableOn: [Android]
+  price: Free
+  desc: Splits made easy. Share costs any way you like, then settle up in the fewest payments.
+  features:
+    [
+      'Split equally, exactly, by percent or by shares',
+      'Groups for trips, flats and friends',
+      Settle up in the fewest payments,
+      'Light and dark themes, 8 currencies',
+    ]
+  links:
+    - { label: Website, url: 'https://splitly-website.vercel.app/' }
 focal:
   name: Focal
   tier: compact
-  order: 4
+  order: 5
   desc: A browser photo editor built around plugins, with the engine kept separate from the tools.
   stack: [React, TypeScript, Zustand]
   repo: amit9838/focal
@@ -58,7 +93,7 @@ focal:
 ascent:
   name: Ascent
   tier: compact
-  order: 3
+  order: 4
   desc: A DSA practice tracker with 250 problems, daily goals, streaks and a friends leaderboard. Works offline, with optional sign-in to sync across devices.
   stack: [React, TypeScript, Firebase]
   repo: amit9838/ascent

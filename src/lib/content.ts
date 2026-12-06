@@ -20,14 +20,15 @@ export async function getProjects() {
   const all = (await getCollection('projects')).map((e) => e.data).sort(byOrder);
   return {
     flagship: all.filter((p) => p.tier === 'flagship'),
+    showcase: all.filter((p) => p.tier === 'showcase'),
     compact: all.filter((p) => p.tier === 'compact'),
   };
 }
 
 /** Headline numbers, all live from projects.yaml (refreshed from GitHub and Flathub at build time). */
 export async function getReach() {
-  const { flagship, compact } = await getProjects();
-  const all = [...flagship, ...compact];
+  const { flagship, showcase, compact } = await getProjects();
+  const all = [...flagship, ...showcase, ...compact];
   const sum = (key: 'downloads' | 'stars') => all.reduce((n, p) => n + (p[key] ?? 0), 0);
   return {
     downloads: sum('downloads'),

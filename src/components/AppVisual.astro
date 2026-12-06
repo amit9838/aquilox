@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+/** The coloured panel beside an app: its screenshot, else its icon, else its name. Fill is the section's hue. */
+interface Props {
+  name: string;
+  icon?: ImageMetadata | undefined;
+  screenshot?: ImageMetadata | undefined;
+  /** Aspect class for the placeholder panel; a screenshot keeps its own shape. */
+  ratio?: string;
+  class?: string;
+}
+const { name, icon, screenshot, ratio, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'grid place-items-center overflow-hidden rounded-xl',
+    // A screenshot keeps its own shape and sits on the page; the fallback is a filled panel.
+    !screenshot && ['bg-hue', ratio],
+    className,
+  ]}
+>
+  {screenshot ? (
+    <Image
+      src={screenshot}
+      alt={`${name} screenshot`}
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 1024px) 560px, 100vw"
+      class="block h-auto w-full"
+    />
+  ) : icon ? (
+    <Image src={icon} alt="" width={160} height={160} class="size-28 sm:size-40" />
+  ) : (
+    <span
+      aria-hidden="true"
+      class="font-serif text-[40px] font-semibold text-on-hue sm:text-[56px]"
+    >
+      {name}
+    </span>
+  )}
+</div>
