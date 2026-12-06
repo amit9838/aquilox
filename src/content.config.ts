@@ -66,7 +66,7 @@ const projects = defineCollection({
       /** Short feature bullets for flagship and showcase sections. */
       features: z.array(z.string()).optional(),
       /** Colour set for a showcase section (tokens in global.css). */
-      hue: z.enum(['blue', 'indigo', 'gold']).optional(),
+      hue: z.enum(['blue', 'green', 'gold']).optional(),
       /** Where to get it, e.g. ["Flathub", "Snap Store"]. */
       availableOn: z.array(z.string()).optional(),
       /** Screenshot for the app's panel; without one the panel shows the icon or name. */

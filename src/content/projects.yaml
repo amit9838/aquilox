@@ -43,12 +43,11 @@ brewlens:
   name: BrewLens
   tier: showcase
   order: 2
-  hue: indigo
+  hue: green
   screenshot: ../assets/projects/brewlens.png
   platform: Web
-  availableOn: [Any web browser]
   price: Free · Open source
-  desc: A friendly app store for Homebrew. Browse every app and see how to install it, without opening the Terminal. Nothing to install and no account needed. It runs in your browser, so everything stays private.
+  desc: Browse every app and see how to install it without opening the Terminal. Nothing to install, no account, and everything stays in your browser.
   features:
     [
       Browse every Homebrew app,
@@ -69,7 +68,6 @@ splitly:
   hue: gold
   screenshot: ../assets/projects/splitly.png
   platform: Android
-  availableOn: [Android]
   price: Free
   desc: Splits made easy. Share costs any way you like, then settle up in the fewest payments.
   features:

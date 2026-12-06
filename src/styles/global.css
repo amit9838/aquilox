@@ -100,17 +100,17 @@
   --color-hue-soft: #e3ecf8;
 }
 
-[data-hue='indigo'] {
-  --color-hue: #5b52e8;
-  --color-hue-ink: #a9a5ff;
-  --color-hue-wash: #12142a;
-  --color-hue-soft: #25284d;
+[data-hue='green'] {
+  --color-hue: #2a7f4f;
+  --color-hue-ink: #86d9a8;
+  --color-hue-wash: #0d1f18;
+  --color-hue-soft: #16352a;
 }
-:root[data-theme='light'] [data-hue='indigo'] {
-  --color-hue: #4f46e5;
-  --color-hue-ink: #4f46e5;
-  --color-hue-wash: #eef0fd;
-  --color-hue-soft: #dcdffb;
+:root[data-theme='light'] [data-hue='green'] {
+  --color-hue: #1d7a4c;
+  --color-hue-ink: #17663f;
+  --color-hue-wash: #eaf6ee;
+  --color-hue-soft: #d6eedd;
 }
 
 [data-hue='gold'] {

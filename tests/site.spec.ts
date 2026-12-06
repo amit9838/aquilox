@@ -162,7 +162,7 @@ test('live numbers show in full', async ({ page }) => {
 test('each app gets its own section, with its own colours', async ({ page }) => {
   await page.goto('');
   for (const [name, hue] of [
-    ['BrewLens', 'indigo'],
+    ['BrewLens', 'green'],
     ['Splitly', 'gold'],
   ]) {
     const section = page.locator(`section[data-hue="${hue}"]`);
@@ -173,5 +173,5 @@ test('each app gets its own section, with its own colours', async ({ page }) => 
     page
       .locator(`section[data-hue="${hue}"]`)
       .evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(await bg('indigo')).not.toBe(await bg('gold'));
+  expect(await bg('green')).not.toBe(await bg('gold'));
 });

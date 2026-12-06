@@ -15,9 +15,9 @@ const light = { ...dark, ...tokens(block(":root[data-theme='light']")) };
 // Showcase sections swap the hue tokens per app, so each set is checked on its own.
 const hues = {
   blue: { dark, light },
-  indigo: {
-    dark: { ...dark, ...tokens(block("[data-hue='indigo']")) },
-    light: { ...light, ...tokens(block(":root[data-theme='light'] [data-hue='indigo']")) },
+  green: {
+    dark: { ...dark, ...tokens(block("[data-hue='green']")) },
+    light: { ...light, ...tokens(block(":root[data-theme='light'] [data-hue='green']")) },
   },
   gold: {
     dark: { ...dark, ...tokens(block("[data-hue='gold']")) },
