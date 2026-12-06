@@ -26,7 +26,7 @@ const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucid
   id={id}
   aria-labelledby={`${id}-title`}
   data-hue={p.hue}
-  class="bg-hue-wash py-16 sm:py-24 lg:flex lg:min-h-[860px] lg:items-center"
+  class="bg-hue-wash py-10 sm:py-16 lg:flex lg:min-h-[720px] lg:items-center"
 >
   <Container class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
     <div class:list={['min-w-0', flip && 'lg:order-2']}>
@@ -39,6 +39,23 @@ const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucid
         {p.price && (
           <span class="rounded-full bg-hue-soft px-3 py-0.5 text-xs text-hue-ink">{p.price}</span>
         )}
+        {p.stars ? (
+          <span class="flex items-center gap-1.5 text-sm text-body">
+            <Icon
+              is:inline
+              name="lucide:star"
+              size={14}
+              class="text-hue-ink [&_path]:fill-current"
+              aria-hidden="true"
+            />
+            <strong class="font-semibold text-strong">{fullCount(p.stars)}</strong> GitHub stars
+          </span>
+        ) : null}
+        {p.availableOn?.map((a) => (
+          <span class="rounded-full border border-line-strong px-3 py-0.5 text-xs text-body">
+            {a}
+          </span>
+        ))}
       </div>
       <h2
         id={`${id}-title`}
@@ -62,26 +79,6 @@ const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucid
           ))}
         </ul>
       )}
-      {p.availableOn && (
-        <p class="m-0 mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-          Available on
-          {p.availableOn.map((a) => (
-            <span class="rounded-full border border-line-strong px-3 py-1 text-body">{a}</span>
-          ))}
-        </p>
-      )}
-      {p.stars ? (
-        <p class="m-0 mt-6 flex items-center gap-1.5 text-base text-body">
-          <Icon
-            is:inline
-            name="lucide:star"
-            size={16}
-            class="text-hue-ink [&_path]:fill-current"
-            aria-hidden="true"
-          />
-          <strong class="font-semibold text-strong">{fullCount(p.stars)}</strong> GitHub stars
-        </p>
-      ) : null}
       <div class="mt-8 flex flex-wrap gap-3">
         {main && (
           <Button href={main.url} variant="hue" shape="pill" icon={icons[main.label]}>
