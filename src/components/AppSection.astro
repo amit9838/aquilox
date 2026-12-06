@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { fullCount } from '../lib/format';
 import AppVisual from './AppVisual.astro';
@@ -36,6 +37,11 @@ const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucid
             {p.platform}
           </span>
         )}
+        {p.comingSoon && (
+          <span class="rounded-full bg-hue px-3 py-0.5 text-xs font-semibold text-on-hue">
+            Coming soon
+          </span>
+        )}
         {p.price && (
           <span class="rounded-full bg-hue-soft px-3 py-0.5 text-xs text-hue-ink">{p.price}</span>
         )}
@@ -57,12 +63,23 @@ const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucid
           </span>
         ))}
       </div>
-      <h2
-        id={`${id}-title`}
-        class="m-0 mt-4 font-serif text-[44px] leading-[1.1] font-semibold tracking-[-1px] text-strong sm:text-[64px]"
-      >
-        {p.name}
-      </h2>
+      <div class="mt-4 flex items-center gap-4 sm:gap-5">
+        {p.icon && (
+          <Image
+            src={p.icon}
+            alt=""
+            width={72}
+            height={72}
+            class="size-12 shrink-0 sm:size-[72px]"
+          />
+        )}
+        <h2
+          id={`${id}-title`}
+          class="m-0 font-serif text-[44px] leading-[1.1] font-semibold tracking-[-1px] text-strong sm:text-[64px]"
+        >
+          {p.name}
+        </h2>
+      </div>
       <p class="m-0 mt-5 max-w-[460px] text-lg text-body sm:text-xl">{p.desc}</p>
       {p.features && (
         <ul class="m-0 mt-7 grid list-none gap-x-6 gap-y-3 p-0 sm:grid-cols-2">

@@ -2,7 +2,8 @@
 /**
  * Aquila, the eagle constellation the studio is named after. Decorative.
  * A simplified stick figure: Tarazed, Altair and Alshain form the body; the rest are the wings.
- * Altair (accent) pulses gently unless reduced motion is on.
+ * Altair (accent) pulses, the faint stars twinkle and a shooting star passes now and then,
+ * all unless reduced motion is on.
  */
 interface Props {
   class?: string;
@@ -60,9 +61,23 @@ const dust = [
 >
   <g class="fill-faint">
     {dust.map(([x, y], i) => (
-      <circle cx={x} cy={y} r={i % 3 === 0 ? 1.4 : 1} />
+      <circle
+        cx={x}
+        cy={y}
+        r={i % 3 === 0 ? 1.4 : 1}
+        class="motion-safe:animate-twinkle motion-safe:[&:nth-child(3n+1)]:[animation-delay:-1.3s] motion-safe:[&:nth-child(3n+2)]:[animation-delay:-2.6s] motion-safe:[&:nth-child(4n)]:[animation-duration:5.5s]"
+      />
     ))}
   </g>
+  <line
+    x1="300"
+    y1="20"
+    x2="316"
+    y2="9"
+    class="stroke-strong opacity-0 motion-safe:animate-shoot"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  ></line>
   <g class="stroke-line-strong" stroke-width="1.5" stroke-linecap="round">
     {lines.map(([a, b]) => (
       <line x1={stars[a][0]} y1={stars[a][1]} x2={stars[b][0]} y2={stars[b][1]} />

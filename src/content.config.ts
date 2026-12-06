@@ -62,6 +62,8 @@ const projects = defineCollection({
       platform: z.string().optional(),
       /** Cost and licence, e.g. "Free · Open source". */
       price: z.string().optional(),
+      /** Not released yet: the showcase section shows a "Coming soon" tag. */
+      comingSoon: z.boolean().default(false),
       /** Short feature bullets for flagship and showcase sections. */
       features: z.array(z.string()).optional(),
       /** Colour set for a showcase section (tokens in global.css). */
@@ -88,7 +90,18 @@ const projects = defineCollection({
         .strictObject({ text: z.string().max(160), source: z.string(), url: z.url() })
         .optional(),
       /** Outlets that covered the project. */
-      featuredBy: z.array(z.strictObject({ name: z.string(), url: z.url() })).optional(),
+      featuredBy: z
+        .array(
+          z.strictObject({
+            name: z.string(),
+            url: z.url(),
+            /** Iconify name, e.g. `simple-icons:youtube`. */
+            icon: z.string(),
+            /** Brand colour of the icon and underline. */
+            color: z.enum(['red', 'orange', 'teal']),
+          }),
+        )
+        .optional(),
       /** A claim shown on the card, backed by a screenshot that opens in a dialog. */
       evidence: z
         .strictObject({

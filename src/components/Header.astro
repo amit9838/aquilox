@@ -1,7 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { nav } from '../lib/site';
-import Button from './Button.astro';
 import Cursor from './Cursor.astro';
 import Link from './Link.astro';
 import LogoMark from './LogoMark.astro';
@@ -15,7 +14,6 @@ interface Props {
 const { brand, socials } = Astro.props;
 const word = brand.toLowerCase();
 const headerSocials = socials.filter((s) => s.inHeader);
-const github = socials.find((s) => s.name === 'GitHub');
 ---
 
 <!--
@@ -32,7 +30,7 @@ const github = socials.find((s) => s.name === 'GitHub');
   } catch {}
 </script>
 
-<header class="mx-auto box-border flex w-full max-w-[1200px] items-center justify-between gap-8 border-b border-line px-5 py-4 sm:px-10 md:border-b-0 md:py-6">
+<header class="relative z-10 mx-auto box-border flex w-full max-w-[1200px] items-center justify-between gap-8 border-b border-line px-5 py-4 sm:px-10 md:border-b-0 md:py-6">
   <Link
     href="/"
     variant="bare"
@@ -62,11 +60,6 @@ const github = socials.find((s) => s.name === 'GitHub');
       ))}
     </nav>
     <div class="flex items-center gap-2">
-      {github && (
-        <Button href={github.url} icon="lucide:github" variant="outline" class="min-h-11 px-3.5">
-          GitHub
-        </Button>
-      )}
       <ThemeToggle />
     </div>
   </div>

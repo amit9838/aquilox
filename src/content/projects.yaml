@@ -9,7 +9,7 @@ mousam:
   screenshot: ../assets/projects/mousam-screenshot.png
   platform: Linux
   price: Free · Open source
-  availableOn: [Flathub, Snap Store, 10 Linux distributions]
+  availableOn: [Flathub, Snap Store, 10+ Linux distributions]
   features: [Air quality (AQI), Hourly and 7-day graphs, Compact mode, 21 languages]
   stack: [Python, GTK4, Libadwaita]
   repo: amit9838/mousam
@@ -23,11 +23,18 @@ mousam:
     source: OMG! Ubuntu
     url: https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux
   featuredBy:
-    - { name: DistroTube, url: 'https://www.youtube.com/watch?v=-IQ75MwPS0M' }
+    - name: DistroTube
+      url: 'https://www.youtube.com/watch?v=-IQ75MwPS0M'
+      icon: simple-icons:youtube
+      color: red
     - name: OMG! Ubuntu
       url: https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux
+      icon: lucide:newspaper
+      color: orange
     - name: LinuxLinks
       url: https://www.linuxlinks.com/mousam-weather-python/
+      icon: lucide:newspaper
+      color: teal
   evidence:
     text: Google’s AI Overview names Mousam the “best overall desktop” weather app on Linux.
     button: See screenshot
@@ -41,6 +48,7 @@ mousam:
     - { label: Website, url: 'https://amit9838.github.io/mousam/' }
 brewlens:
   name: BrewLens
+  icon: ../assets/projects/brewlens-icon.png
   tier: showcase
   order: 2
   hue: green
@@ -63,12 +71,14 @@ brewlens:
     - { label: Website, url: 'https://amit9838.github.io/brewlens/' }
 splitly:
   name: Splitly
+  icon: ../assets/projects/splitly.svg
   tier: showcase
   order: 3
   hue: gold
   screenshot: ../assets/projects/splitly.png
   platform: Android
   price: Free
+  comingSoon: true
   desc: Splits made easy. Share costs any way you like, then settle up in the fewest payments.
   features:
     [
@@ -90,6 +100,7 @@ focal:
     - { label: GitHub, url: 'https://github.com/amit9838/focal' }
 ascent:
   name: Ascent
+  icon: ../assets/projects/ascent.svg
   tier: compact
   order: 4
   desc: A DSA practice tracker with 250 problems, daily goals, streaks and a friends leaderboard. Works offline, with optional sign-in to sync across devices.
