@@ -6,8 +6,9 @@ interface Props {
   brand: string;
   maker: string;
   portfolio: string;
+  email: string;
 }
-const { brand, maker, portfolio } = Astro.props;
+const { brand, maker, portfolio, email } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -16,19 +17,25 @@ const year = new Date().getFullYear();
     <p class="m-0">
       © {year} {brand}
     </p>
-    <p class="m-0">
-      Built with{' '}
-      <Icon
-        is:inline
-        name="lucide:heart"
-        size={14}
-        class="inline text-heart [&_path]:fill-current"
-        title="love"
-      />{' '}
-      by{' '}
-      <Link href={portfolio} variant="plain" class="text-muted">
-        {maker}
+    <p class="m-0 flex flex-wrap items-center gap-x-2">
+      <Link href={`mailto:${email}`} variant="plain" class="text-muted">
+        {email}
       </Link>
+      <span aria-hidden="true">·</span>
+      <span>
+        Built with{' '}
+        <Icon
+          is:inline
+          name="lucide:heart"
+          size={14}
+          class="inline text-heart [&_path]:fill-current"
+          title="love"
+        />{' '}
+        by{' '}
+        <Link href={portfolio} variant="plain" class="text-muted">
+          {maker}
+        </Link>
+      </span>
     </p>
   </div>
 </footer>
