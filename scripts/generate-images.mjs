@@ -8,10 +8,9 @@ import path from 'node:path';
 // Keep in sync with src/content/brand.yaml and the stats on the landing page.
 const og = {
   name: 'aquilox',
-  eyebrow: 'Independent software studio · Delhi, India',
-  headline: 'Small apps, made with care.',
-  intro:
-    'Aquilox is where Amit Chaudhary builds and ships his apps. Open source, fast, and made to feel at home on your device.',
+  eyebrow: 'An independent software studio based in Delhi, India',
+  headline: 'Well-crafted software for everyday life.',
+  intro: 'Simple, thoughtful apps that stay out of your way.',
   facts: ['129K+ Flathub downloads', '10+ Linux distros', 'Open source'],
   url: 'aquilox.com',
 };
@@ -30,21 +29,21 @@ const fonts = `
   * { box-sizing: border-box; margin: 0; }
   body { font-family: Figtree, sans-serif; }`;
 
-const wave = `<svg width="150" height="20" viewBox="0 0 150 20" fill="none"><path d="M3 10 Q9 2 15 10 T27 10 T39 10 T51 10 T63 10 T75 10 T87 10 T99 10 T111 10 T123 10 T135 10 T147 10" stroke="#fca311" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+const wave = `<svg width="150" height="20" viewBox="0 0 150 20" fill="none"><path d="M3 10 Q9 2 15 10 T27 10 T39 10 T51 10 T63 10 T75 10 T87 10 T99 10 T111 10 T123 10 T135 10 T147 10" stroke="#2f6fbf" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 
-const mark = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M4 18 L12 11 L20 5" stroke="#3f3f43" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="18" r="2.2" fill="#ededea"/><circle cx="20" cy="5" r="2.2" fill="#ededea"/><circle cx="12" cy="11" r="3.6" fill="#fca311"/></svg>`;
+const mark = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M4 18 L12 11 L20 5" stroke="#2a3a50" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="18" r="2.2" fill="#e6edf6"/><circle cx="20" cy="5" r="2.2" fill="#e6edf6"/><circle cx="12" cy="11" r="3.6" fill="#2f6fbf"/></svg>`;
 
 const ogHtml = `<!doctype html><html><head><style>${fonts}
-  body { width: 1200px; height: 630px; background: #111113; color: #ededea; padding: 64px 80px; display: flex; flex-direction: column; }
+  body { width: 1200px; height: 630px; background: #0b111b; color: #e6edf6; padding: 64px 80px; display: flex; flex-direction: column; }
   .logo { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
-  .logo i { display: inline-block; width: 0.55em; height: 0.85em; margin-left: -10px; background: #fca311; }
-  .eyebrow { margin-top: 56px; font-size: 22px; font-weight: 600; color: #94948e; }
+  .logo i { display: inline-block; width: 0.55em; height: 0.85em; margin-left: -10px; background: #2f6fbf; }
+  .eyebrow { margin-top: 56px; font-size: 22px; font-weight: 600; color: #8b99ad; }
   h1 { margin-top: 14px; font-family: 'Source Serif 4', serif; font-weight: 600; font-size: 84px; line-height: 1.05; letter-spacing: -1px; }
-  p { margin-top: 24px; font-size: 28px; line-height: 1.5; color: #c8c8c3; max-width: 980px; }
+  p { margin-top: 24px; font-size: 28px; line-height: 1.5; color: #b4c0cf; max-width: 980px; }
   .wave { margin-top: 28px; }
-  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: #94948e; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 22px; color: #8b99ad; }
   .facts { display: flex; gap: 12px; }
-  .facts b { font-weight: 600; color: #e2e2de; padding: 8px 16px; border: 1px solid #28282b; background: #18181b; border-radius: 999px; font-size: 20px; }
+  .facts b { font-weight: 600; color: #d5dfeb; padding: 8px 16px; border: 1px solid #1a2638; background: #101927; border-radius: 999px; font-size: 20px; }
 </style></head><body>
   <div class="logo">${mark}${og.name}<i></i></div>
   <div class="eyebrow">${og.eyebrow}</div>
