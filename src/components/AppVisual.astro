@@ -7,11 +7,15 @@ interface Props {
   name: string;
   icon?: ImageMetadata | undefined;
   screenshot?: ImageMetadata | undefined;
+  /** Shown instead of `screenshot` in the light theme. */
+  screenshotLight?: ImageMetadata | undefined;
   /** Aspect class for the placeholder panel; a screenshot keeps its own shape. */
   ratio?: string;
   class?: string;
 }
-const { name, icon, screenshot, ratio, class: className } = Astro.props;
+const { name, icon, screenshot, screenshotLight, ratio, class: className } = Astro.props;
+// Full class names so Tailwind can see them; a hidden lazy image is never downloaded.
+const darkOnly = screenshotLight ? '[[data-theme=light]_&]:hidden' : '';
 ---
 
 <div
@@ -23,13 +27,24 @@ const { name, icon, screenshot, ratio, class: className } = Astro.props;
   ]}
 >
   {screenshot ? (
-    <Image
-      src={screenshot}
-      alt={`${name} screenshot`}
-      widths={[640, 960, 1280]}
-      sizes="(min-width: 1024px) 560px, 100vw"
-      class="block h-auto w-full"
-    />
+    <>
+      <Image
+        src={screenshot}
+        alt={`${name} screenshot`}
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        class:list={['block h-auto w-full', darkOnly]}
+      />
+      {screenshotLight && (
+        <Image
+          src={screenshotLight}
+          alt={`${name} screenshot`}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          class="hidden h-auto w-full [[data-theme=light]_&]:block"
+        />
+      )}
+    </>
   ) : icon ? (
     <Image src={icon} alt="" width={160} height={160} class="size-28 sm:size-40" />
   ) : (

@@ -17,10 +17,14 @@ interface Props {
 
 const { project: p, flip = false } = Astro.props;
 const id = p.name.toLowerCase().replace(/\W+/g, '-');
-// The Website link is the main action; any others are secondary.
+// The Website link (else the first link) is the main action; any others are secondary.
 const main = p.links.find((l) => l.label === 'Website') ?? p.links[0];
 const others = p.links.filter((l) => l !== main);
-const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucide:globe' };
+const icons: Record<string, string> = {
+  GitHub: 'lucide:github',
+  Website: 'lucide:globe',
+  Download: 'lucide:download',
+};
 ---
 
 <section
@@ -113,6 +117,7 @@ const icons: Record<string, string> = { GitHub: 'lucide:github', Website: 'lucid
       name={p.name}
       icon={p.icon}
       screenshot={p.screenshot}
+      screenshotLight={p.screenshotLight}
       ratio="aspect-[16/11]"
       class="w-full"
     />

@@ -46,11 +46,35 @@ mousam:
     - { label: Flathub, url: 'https://flathub.org/apps/io.github.amit9838.mousam' }
     - { label: Snap Store, url: 'https://snapcraft.io/mousam' }
     - { label: Website, url: 'https://mousam.aquilox.com/' }
+wayfare:
+  name: Wayfare
+  icon: ../assets/projects/wayfare-icon.png
+  tier: showcase
+  order: 2
+  hue: copper
+  screenshot: ../assets/projects/wayfare.png
+  screenshotLight: ../assets/projects/wayfare-light-theme.png
+  platform: Desktop
+  price: Free · Open source · Beta
+  desc: A fast, native API client for REST and GraphQL, written in Go — with scripts, collection runs, load testing and an MCP client.
+  availableOn: [macOS, Windows, Linux]
+  features:
+    [
+      Timing breakdown for every request,
+      Scripts and tests that run Postman’s too,
+      Run whole collections and export JUnit,
+      Import Postman collections and cURL,
+    ]
+  stack: [Go, Wails, SolidJS]
+  repo: amit9838/wayfare
+  links:
+    - { label: Download, url: 'https://github.com/amit9838/wayfare/releases' }
+    - { label: GitHub, url: 'https://github.com/amit9838/wayfare' }
 brewlens:
   name: BrewLens
   icon: ../assets/projects/brewlens-icon.png
   tier: showcase
-  order: 2
+  order: 3
   hue: green
   screenshot: ../assets/projects/brewlens.png
   platform: Web
@@ -73,7 +97,7 @@ splitly:
   name: Splitly
   icon: ../assets/projects/splitly.svg
   tier: showcase
-  order: 3
+  order: 4
   hue: gold
   screenshot: ../assets/projects/splitly.png
   platform: Android
@@ -92,7 +116,7 @@ splitly:
 focal:
   name: Focal
   tier: compact
-  order: 5
+  order: 6
   desc: A browser photo editor built around plugins, with the engine kept separate from the tools.
   stack: [React, TypeScript, Zustand]
   repo: amit9838/focal
@@ -102,7 +126,7 @@ ascent:
   name: Ascent
   icon: ../assets/projects/ascent.svg
   tier: compact
-  order: 4
+  order: 5
   desc: A DSA practice tracker with 250 problems, daily goals, streaks and a friends leaderboard. Works offline, with optional sign-in to sync across devices.
   stack: [React, TypeScript, Firebase]
   repo: amit9838/ascent

@@ -18,7 +18,14 @@ for (const theme of ['dark', 'light'] as const) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Well-crafted software for everyday life.',
     );
-    for (const name of ['Mousam', 'BrewLens', 'Splitly', 'Mousam in the press', 'Hi, I’m Amit.'])
+    for (const name of [
+      'Mousam',
+      'Wayfare',
+      'BrewLens',
+      'Splitly',
+      'Mousam in the press',
+      'Hi, I’m Amit.',
+    ])
       await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -140,7 +147,7 @@ test('phone hero leads with the apps and keeps Mousam below the first screen', a
     return;
   }
   await expect(page.getByRole('link', { name: 'Explore the apps' })).toBeVisible();
-  for (const name of ['Mousam', 'BrewLens', 'Splitly']) {
+  for (const name of ['Mousam', 'Wayfare', 'BrewLens', 'Splitly']) {
     await expect(lineup.getByRole('link', { name: new RegExp(name) })).toBeVisible();
   }
   const mousam = await page.locator('#mousam').boundingBox();
@@ -181,17 +188,31 @@ test('live numbers show in full', async ({ page }) => {
 
 test('each app gets its own section, with its own colours', async ({ page }) => {
   await page.goto('');
-  for (const [name, hue] of [
-    ['BrewLens', 'green'],
-    ['Splitly', 'gold'],
+  for (const [name, hue, action] of [
+    ['Wayfare', 'copper', 'Download'],
+    ['BrewLens', 'green', 'Website'],
+    ['Splitly', 'gold', 'Website'],
   ]) {
     const section = page.locator(`section[data-hue="${hue}"]`);
     await expect(section.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
-    await expect(section.getByRole('link', { name: /Website/ })).toBeVisible();
+    await expect(section.getByRole('link', { name: new RegExp(action) })).toBeVisible();
   }
   const bg = (hue: string) =>
     page
       .locator(`section[data-hue="${hue}"]`)
       .evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(await bg('green')).not.toBe(await bg('gold'));
+  expect(await bg('copper')).not.toBe(await bg('gold'));
+});
+
+test('Wayfare shows a different screenshot in each theme', async ({ page }) => {
+  const shown = async (theme: string) => {
+    await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+    await page.goto('');
+    const img = page.locator('#wayfare img[alt="Wayfare screenshot"]:visible');
+    await expect(img).toHaveCount(1);
+    return img.getAttribute('src');
+  };
+  const dark = await shown('dark');
+  expect(await shown('light')).not.toBe(dark);
 });

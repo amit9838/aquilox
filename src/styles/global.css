@@ -160,6 +160,21 @@
   --color-on-hue: #ffffff;
 }
 
+[data-hue='copper'] {
+  --color-hue: #e07a3e;
+  --color-hue-ink: #f2a06e;
+  --color-hue-wash: #21150e;
+  --color-hue-soft: #3d2414;
+  --color-on-hue: #111113;
+}
+:root[data-theme='light'] [data-hue='copper'] {
+  --color-hue: #a4461a;
+  --color-hue-ink: #9a4115;
+  --color-hue-wash: #f8eee6;
+  --color-hue-soft: #f0dccc;
+  --color-on-hue: #ffffff;
+}
+
 /*
  * Logo typing, once per session (BaseLayout's Header sets html[data-typing]).
  * The logo is monospace, so each character is 1ch: the text is unclipped and the cursor
