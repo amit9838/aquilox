@@ -27,6 +27,8 @@ const lineup = [featured, ...showcase]
     hue: p.hue,
     href: `#${p.name.toLowerCase().replace(/\W+/g, '-')}`,
   }));
+// "More apps" jumps to the first app after the featured one.
+const moreApps = lineup[1]?.href ?? '#about';
 // Full class names so Tailwind can see them.
 const outletText = {
   red: 'text-outlet-red',
@@ -167,7 +169,7 @@ const org = {
       )}
     </section>
     <p class="m-0 mt-16 text-center text-sm text-muted sm:mt-20">
-      <Link href="#brewlens" variant="bare" class="inline-flex min-h-11 items-center">
+      <Link href={moreApps} variant="bare" class="inline-flex min-h-11 items-center">
         More apps ↓
       </Link>
     </p>
