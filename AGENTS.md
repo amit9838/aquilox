@@ -10,11 +10,11 @@ You write clean, simple, maintainable code. You prioritise clarity over cleverne
 
 ## Project Overview
 
-**Aquilox** (https://aquilox.com) is the studio name for Amit Chaudhary's apps (Mousam, BrewLens, Ascent, Focal, and Splitly in progress). This repo is the studio's landing page: a static site built with Astro and Tailwind CSS, forked from [amit9838/portfolio](https://github.com/amit9838/portfolio) so both sites share one design system.
+**Aquilox** (https://aquilox.com) is the studio name for Amit Chaudhary's apps (Mousam, Wayfare, BrewLens, Ascent, Focal, and Splitly in progress). This repo is the studio's landing page: a static site built with Astro and Tailwind CSS, forked from [amit9838/portfolio](https://github.com/amit9838/portfolio) so both sites share one design system.
 
 The site has:
 
-- one landing page with sections `#apps`, `#reviews` and `#about`, plus per-app sections (`#mousam`, `#brewlens`, `#splitly`, …)
+- one landing page with sections `#apps`, `#reviews` and `#about`, plus per-app sections (`#mousam`, `#wayfare`, `#brewlens`, `#splitly`, …)
 - a 404 page
 - light and dark themes
 - almost no client-side JavaScript
@@ -233,7 +233,7 @@ Design references live in `docs/design-ref/` (third-party screenshots, local onl
 - The look is editorial and calm: a cool navy dark theme and an off-white light theme, one blue signal, serif display headings over a sans body.
 - Build from the existing primitives first (`Container`, `Button`, `Link`, `Card`, `SectionHeading`) and match their sizes and spacing.
 - Page content sits in `Container` (`--container-column` = 800px); full-bleed app sections (`AppSection`) set their own background and use their own `Container`.
-- Each app section has its own hue (`data-hue` = `blue` / `green` / `gold`), swapping `--color-hue`, `--color-hue-ink`, `--color-hue-wash`, `--color-hue-soft` and `--color-on-hue`.
+- Each app section has its own hue (`data-hue` = `blue` / `green` / `gold` / `copper`), swapping `--color-hue`, `--color-hue-ink`, `--color-hue-wash`, `--color-hue-soft` and `--color-on-hue`.
 - Every screen must work in light and dark, from 320px wide to large desktops, with long names and descriptions (truncate or wrap, never overflow).
 - Icons come from `astro-icon` (`lucide:*` for UI, `simple-icons:*` for brands). Platform logos use the existing components.
 - Interactive elements are real `<a>` / `<button>` elements with an accessible name (`aria-label` for icon-only controls), visible focus and keyboard support.
@@ -311,7 +311,7 @@ This is a static site. There is no app state to manage.
 - YAML files are **keyed maps** (`id:` as the key), not lists with an `id` field: schemas use `z.strictObject`, which rejects an `id` key.
 - Every schema is `strictObject`. To add a field, add it to `src/content.config.ts` first.
 - The content ids are fixed: `profile` entry `me`, `brand` entry `aquilox` (`getProfile` / `getBrand` throw otherwise).
-- Project tiers decide where an app appears: `flagship` (the first one is the hero), `showcase` (a full `AppSection`), `compact`. `order` controls the sequence; `hue` (`blue` / `green` / `gold`) sets the section's colour.
+- Project tiers decide where an app appears: `flagship` (the first one is the hero), `showcase` (a full `AppSection`), `compact`. `order` controls the sequence; `hue` (`blue` / `green` / `gold` / `copper`) sets the section's colour.
 - `stars`, `forks` and `downloads` in `projects.yaml` are fallbacks. `src/lib/project-stats.ts` refreshes them from GitHub and Flathub at build time. The GitHub API rate-limits anonymous requests, so `HTTP 403` warnings locally are expected. CI passes `GITHUB_TOKEN`.
 - Project images live in `src/assets/projects/` and are imported through the `image()` schema field.
 - Don't make claims the sources don't support. Quotes must be verbatim, and numbers must come from a checkable source.
