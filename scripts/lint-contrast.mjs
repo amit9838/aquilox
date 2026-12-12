@@ -23,6 +23,10 @@ const hues = {
     dark: { ...dark, ...tokens(block("[data-hue='gold']")) },
     light: { ...light, ...tokens(block(":root[data-theme='light'] [data-hue='gold']")) },
   },
+  copper: {
+    dark: { ...dark, ...tokens(block("[data-hue='copper']")) },
+    light: { ...light, ...tokens(block(":root[data-theme='light'] [data-hue='copper']")) },
+  },
 };
 
 const lum = (hex) => {
